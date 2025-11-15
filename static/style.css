@@ -1,0 +1,11 @@
+/* Dark-blue → blue gradient theme */
+body { background: linear-gradient(180deg,#0d47a1 0%, #1976d2 100%); color: #fff; min-height:100vh; }
+.navbar-brand { font-weight:700; }
+.container { background: transparent; }
+.card { background: rgba(255,255,255,0.06); color: #fff; border: none; }
+.form-control { background: rgba(255,255,255,0.06); color: #fff; border:1px solid rgba(255,255,255,0.08); }
+.btn-primary { background: #0b63d6; border-color: #0b63d6; }
+.btn-outline-primary { color:#0b63d6; border-color:#0b63d6; background: rgba(255,255,255,0.02); }
+.progress-bar { background: #00e676; color: #000; font-weight:600; }
+pre { background: rgba(0,0,0,0.25); color: #fff; padding:10px; border-radius:6px; }
+.alert { color:#000; }

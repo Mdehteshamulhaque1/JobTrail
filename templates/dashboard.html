@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h5>Applicant — Upload Resume</h5>
+      <p class="text-muted">Upload your resume PDF (.pdf) or paste text. We'll scan and save automatically.</p>
+      <form action="{{ url_for('analyze') }}" method="post" enctype="multipart/form-data">
+        <div class="mb-2"><label class="form-label">Resume file</label><input class="form-control" type="file" name="resume_file" accept=".pdf,.txt,.png,.jpg"></div>
+        <div class="mb-2"><label class="form-label">Or paste resume (optional)</label><textarea name="resume" class="form-control" rows="6"></textarea></div>
+        <hr>
+        <div class="d-grid"><button class="btn btn-primary">Analyze</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h5>Recruiter — Job Description</h5>
+      <p class="text-muted">Paste JD or upload a JD file. Add required skills in JD text to improve matching.</p>
+      <form id="jdForm" onsubmit="return false;">
+        <div class="mb-2"><label class="form-label">Paste Job Description</label><textarea id="jdText" class="form-control" rows="6"></textarea></div>
+        <div class="mb-2"><label class="form-label">Or upload JD file</label><input class="form-control" type="file" id="jdFile" accept=".pdf,.txt"></div>
+        <div class="mb-2">
+          <label>Quick samples</label>
+          <select id="sampleSelect" class="form-select" onchange="loadSample()">
+            <option value="">-- select sample --</option>
+            <option value="sample1">Backend Engineer (Python/Flask)</option>
+            <option value="sample2">Data Analyst (SQL/PowerBI)</option>
+          </select>
+        </div>
+        <div class="d-grid"><button id="applyJD" class="btn btn-outline-primary" onclick="applyJD()">Apply JD to analysis form</button></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+function loadSample(){
+  const s = document.getElementById('sampleSelect').value;
+  const e = document.getElementById('jdText');
+  if(s==='sample1'){
+    e.value = `Job Title: Backend Software Engineer\nRequirements: Strong Python, Flask, REST APIs, SQL, Git.`;
+  } else if(s==='sample2'){
+    e.value = `Job Title: Data Analyst\nRequirements: SQL, Power BI, Excel, data cleaning with Python (pandas).`;
+  } else e.value='';
+}
+function applyJD(){
+  const jd = document.getElementById('jdText').value;
+  // copy JD into hidden JD field of the left form by creating a form post
+  const form = document.createElement('form');
+  form.method='post'; form.action='{{ url_for("analyze") }}'; form.enctype='multipart/form-data';
+  const ta1 = document.createElement('textarea'); ta1.name='resume'; ta1.style.display='none';
+  const ta2 = document.createElement('textarea'); ta2.name='jd'; ta2.style.display='none';
+  ta1.value = document.querySelector('textarea[name=resume]') ? document.querySelector('textarea[name=resume]').value : '';
+  ta2.value = jd;
+  form.appendChild(ta1); form.appendChild(ta2);
+  document.body.appendChild(form); form.submit();
+}
+</script>
+{% endblock %}

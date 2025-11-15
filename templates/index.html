@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Resume Fit - Home</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Resume Fit</h1>
+      <div class="auth">
+        {% if user %}
+          <span>Welcome, {{ user.name or user.email }}</span>
+          <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+          <a href="{{ url_for('login') }}">Login</a> |
+          <a href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+      </div>
+    </header>
+
+    <main>
+      <p>Upload your resume (PDF or .txt) and paste a job description to check fit.</p>
+
+      <form action="{{ url_for('analyze') }}" method="post" enctype="multipart/form-data">
+        <div class="field">
+          <label>Resume (paste or upload .pdf/.txt)</label>
+          <textarea name="resume" rows="6" placeholder="Paste resume text (or upload a file)"></textarea>
+          <input type="file" name="resume_file" accept=".pdf,.txt">
+        </div>
+
+        <div class="field">
+          <label>Job Description (paste or upload .pdf/.txt)</label>
+          <textarea name="jd" rows="6" placeholder="Paste job description here"></textarea>
+          <input type="file" name="jd_file" accept=".pdf,.txt">
+        </div>
+
+        <div class="actions">
+          <button type="submit">Analyze</button>
+        </div>
+      </form>
+
+      <p class="hint">Tip: For quick demo, paste small texts (200–500 words).</p>
+    </main>
+  </div>
+</body>
+</html>

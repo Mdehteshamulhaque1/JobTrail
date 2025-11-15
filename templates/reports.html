@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Your saved reports</h3>
+<div class="row g-3">
+  {% for r in reports %}
+    <div class="col-md-6">
+      <div class="card p-3">
+        <div class="d-flex justify-content-between">
+          <strong>{{ r.headline[:60] }}</strong>
+          <small class="text-muted">{{ r.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+        </div>
+        <div>Score: {{ r.score }}</div>
+        <div class="mt-2"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('download_pdf') }}">Download</a></div>
+      </div>
+    </div>
+  {% else %}
+    <p>No saved reports yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}
